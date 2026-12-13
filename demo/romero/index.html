@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#112a46">
+  <title>Romero Motors · Taller en La Molina (ejemplo de diseño)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <style>
+    :root {
+      --ink: #112a46;
+      --ink-2: #1c3a5e;
+      --muted: #4d5f73;
+      --floor: #eceee9;
+      --paper: #f9f9f6;
+      --line: #d3d8d2;
+      --red: #c5372c;
+      --red-soft: #f6dedb;
+      --open: #1d7a4d;
+      --shut: #b3362a;
+      --luz: #f2b441;
+      --font: "Archivo", system-ui, sans-serif;
+      --gutter: clamp(1.25rem, 5vw, 5rem);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --sh: 0 1px 1px rgb(17 42 70 / 0.06), 0 4px 8px -3px rgb(17 42 70 / 0.1), 0 18px 32px -14px rgb(17 42 70 / 0.22);
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { margin: 0; background: var(--floor); color: var(--ink); font-family: var(--font); font-stretch: 100%; font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    img, svg { max-width: 100%; display: block; }
+    :where(a) { color: inherit; }
+    ::selection { background: var(--red); color: #fff; }
+    :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+    h1, h2, h3 { margin: 0; text-wrap: balance; }
+    p { text-wrap: pretty; margin: 0; }
+    .wrap { padding-left: var(--gutter); padding-right: var(--gutter); }
+    .cond { font-stretch: 76%; font-weight: 800; letter-spacing: -0.01em; }
+
+    /* aviso de ejemplo */
+    .banner { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; padding: 0.65rem var(--gutter); background: #0a1a2c; color: #e6edf4; font-size: 0.9rem; text-align: center; }
+    .banner a { color: var(--luz); font-weight: 700; text-underline-offset: 3px; }
+
+    /* barra */
+    .nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1.5rem; height: 4.25rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .logo { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; font-size: 1.45rem; line-height: 1; }
+    .logo svg { width: 2.2rem; height: 2.2rem; flex: none; }
+    .nav__links { display: flex; gap: 1.75rem; margin-left: auto; font-size: 0.95rem; font-weight: 500; }
+    .nav__links a { text-decoration: none; padding: 0.35rem 0; border-bottom: 2px solid transparent; }
+    .nav__links a:hover { border-bottom-color: var(--red); }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.3rem; border-radius: 10px; background: var(--red); color: #fff; font-family: inherit; font-size: 1rem; font-weight: 700; white-space: nowrap; text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 1px 2px rgb(17 42 70 / 0.25), 0 8px 16px -8px rgb(197 55 44 / 0.7); transition: box-shadow 0.2s, filter 0.2s; }
+    .btn:hover { filter: brightness(1.08); box-shadow: 0 1px 2px rgb(17 42 70 / 0.25), 0 12px 22px -8px rgb(197 55 44 / 0.8); }
+    .btn i { font-size: 1.3rem; }
+    .btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+    .btn--ghost:hover { filter: none; background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+    /* portada: texto a la izquierda, plano del taller a la derecha */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: min(46rem, calc(100dvh - 7.5rem)); }
+    .hero__text { align-self: center; padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 4vw, 4rem) clamp(3rem, 7vw, 6rem) var(--gutter); }
+    .hero h1 { font-size: clamp(2.8rem, 6.4vw, 6rem); line-height: 0.94; overflow-wrap: break-word; }
+    .hero__sub { margin: 1.5rem 0 2rem; max-width: 40ch; color: var(--muted); font-size: 1.15rem; }
+    .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .facts { display: grid; gap: 0.55rem; margin: 2.2rem 0 0; padding: 0; list-style: none; font-size: 0.98rem; }
+    .facts li { display: flex; align-items: center; gap: 0.6rem; }
+    .facts i { flex: none; font-size: 1.25rem; color: var(--red); }
+
+    .plan { position: relative; display: grid; align-content: center; padding: clamp(1.5rem, 4vw, 3.5rem); overflow: hidden; background-color: var(--ink); background-image: linear-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.055) 1px, transparent 1px); background-size: 32px 32px; border-bottom-left-radius: clamp(3rem, 9vw, 7rem); }
+    .plan svg { width: 100%; height: auto; overflow: visible; }
+    .plan .ln { fill: none; stroke: #dbe6f3; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .plan .ln--steel { stroke: #7f94ab; }
+    .plan .car { fill: var(--ink); }
+    .plan .glass { fill: rgb(219 230 243 / 0.1); }
+    .plan .lamp { fill: var(--luz); stroke: var(--luz); }
+    .plan .lamp--r { fill: var(--red); stroke: var(--red); }
+    .stamp { position: absolute; top: clamp(1rem, 3vw, 2.4rem); right: clamp(1rem, 3vw, 2.4rem); display: grid; gap: 0.1rem; padding: 0.55rem 1.1rem 0.6rem; border: 3px double currentColor; border-radius: 6px; background: var(--paper); transform: rotate(-6deg); text-align: center; line-height: 1.05; box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.55); }
+    .stamp b { font-stretch: 76%; font-weight: 800; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+    .stamp span { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+    .stamp.is-open { color: var(--open); }
+    .stamp.is-shut { color: var(--shut); }
+
+    /* el único movimiento por sí solo: el plano se dibuja y el auto sube al elevador */
+    @media (prefers-reduced-motion: no-preference) {
+      .plan .ln { animation: draw 1.3s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+      .plan .car { animation: lift 1.5s var(--ease) both; animation-delay: 1.5s; }
+      .stamp { animation: thump 0.5s var(--ease) both; animation-delay: 2.9s; }
+      @keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+      @keyframes lift { from { transform: translateY(62px); } to { transform: translateY(0); } }
+      @keyframes thump { from { opacity: 0; transform: rotate(-6deg) scale(1.5); } to { opacity: 1; transform: rotate(-6deg) scale(1); } }
+    }
+
+    /* secciones */
+    .section { padding-top: clamp(4rem, 8vw, 6.5rem); padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+    .section--paper { background: var(--paper); }
+    .h2 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 0.98; max-width: 14ch; }
+    .lede { margin-top: 1rem; max-width: 52ch; color: var(--muted); }
+
+    .services { margin: 2.75rem 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+    .service { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: baseline; gap: 0.5rem 3rem; padding: 1.7rem 0; border-bottom: 1px solid var(--line); }
+    .service h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.05; }
+    .service p { max-width: 52ch; color: var(--muted); }
+    .service--tbd { border-bottom: 2px dashed var(--line); }
+    .service--tbd h3 { color: var(--muted); }
+
+    .rating { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+    .rating .h2 { max-width: 15ch; }
+    .rating__side { display: grid; gap: 1.5rem; justify-items: start; }
+    .rating__side p { color: var(--muted); max-width: 42ch; }
+
+    .visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+    .card { margin-top: 2rem; padding: 1.5rem 1.6rem 1.2rem; border-radius: 14px; background: var(--floor); box-shadow: var(--sh); }
+    .status { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.6rem; font-weight: 700; font-size: 1.1rem; }
+    .dot { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--muted); }
+    .dot.is-open { background: var(--open); }
+    .dot.is-shut { background: var(--shut); }
+    .hours { list-style: none; margin: 0; padding: 0; }
+    .hours li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.65rem 0.75rem; margin: 0 -0.75rem; border-radius: 8px; }
+    .hours li + li { border-top: 1px solid var(--line); }
+    .hours li.is-today { background: var(--red-soft); font-weight: 700; border-top-color: transparent; }
+    .hours li.is-today + li { border-top-color: transparent; }
+    .hours li span:last-child { text-align: right; }
+    .contact { display: grid; gap: 0.7rem; margin: 1.4rem 0 0; padding: 0; list-style: none; color: var(--muted); }
+    .contact li { display: flex; gap: 0.6rem; align-items: baseline; }
+    .contact i { flex: none; color: var(--red); font-size: 1.25rem; transform: translateY(0.2rem); }
+    .contact a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+    .map { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 14px; background: var(--line); box-shadow: var(--sh); }
+
+    .cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; padding-top: clamp(3.5rem, 7vw, 5.5rem); padding-bottom: clamp(3.5rem, 7vw, 5.5rem); background: var(--ink); color: #fff; }
+    .cta h2 { font-size: clamp(2.2rem, 5.4vw, 4.4rem); line-height: 0.96; max-width: 14ch; }
+    .cta .btn { font-size: 1.05rem; padding: 0.95rem 1.5rem; }
+    .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; padding-top: 1.75rem; padding-bottom: 5.5rem; color: var(--muted); font-size: 0.9rem; }
+    .wa { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 30; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: #128c4a; color: #fff; font-size: 1.9rem; text-decoration: none; box-shadow: 0 2px 4px rgb(0 0 0 / 0.2), 0 12px 24px -8px rgb(18 140 74 / 0.6); }
+
+    @media (max-width: 900px) {
+      .nav__links { display: none; }
+      .nav { gap: 0.75rem; }
+      .logo { font-size: 1.25rem; }
+      .nav .btn { margin-left: auto; padding: 0.6rem 1rem; font-size: 0.92rem; }
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .hero__text { padding-right: var(--gutter); padding-bottom: 2.5rem; }
+      .plan { border-bottom-left-radius: 4rem; padding-top: 4.5rem; }
+      .service { grid-template-columns: 1fr; gap: 0.35rem; padding: 1.4rem 0; }
+      .rating, .visit { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner"><span><b>Ejemplo de diseño</b> hecho por Lumen Webs para Romero Motors. Esta página todavía no está publicada.</span><a id="lumen" href="https://wa.me/51973185236" target="_blank" rel="noopener">¿Te gusta? Conversemos</a></div>
+
+  <header class="nav wrap">
+    <a class="logo cond" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#112a46"/><path d="M12 29V11h9.5a6 6 0 0 1 1.4 11.8L28 29h-4.6l-4.3-5.8H16.4V29Zm4.4-9.4h4.9a2.4 2.4 0 0 0 0-4.8h-4.9Z" fill="#f9f9f6"/><rect x="8" y="32" width="24" height="2.6" rx="1.3" fill="#c5372c"/></svg>
+      <span>Romero Motors</span>
+    </a>
+    <nav class="nav__links" aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#opiniones">Opiniones</a><a href="#visitanos">Visítanos</a></nav>
+    <a class="btn wa-link" href="https://wa.link/nk9vjg" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__text">
+        <h1 class="cond">Mantenimiento y reparación de tu auto.</h1>
+        <p class="hero__sub">Taller en la Av. La Molina, con 4.4 estrellas en Google. Cuéntanos qué necesita tu auto y conversamos por WhatsApp.</p>
+        <div class="hero__ctas">
+          <a class="btn wa-link" href="https://wa.link/nk9vjg" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> Escribir por WhatsApp</a>
+          <a class="btn btn--ghost" href="#servicios">Ver servicios</a>
+        </div>
+        <ul class="facts">
+          <li><i class="ph ph-map-pin" aria-hidden="true"></i>Av. La Molina 678, Residencial Monterrico</li>
+          <li><i class="ph ph-clock" aria-hidden="true"></i>De lunes a sábado, de 8:00 a. m. a 6:00 p. m.</li>
+          <li><i class="ph ph-wheelchair" aria-hidden="true"></i>Acceso y estacionamiento para sillas de ruedas</li>
+        </ul>
+      </div>
+
+      <div class="plan">
+        <div class="stamp is-shut" id="stamp" role="status"><b>Cerrado ahora</b><span>&nbsp;</span></div>
+        <svg viewBox="0 0 640 380" role="img" aria-label="Dibujo de un auto subido en un elevador de taller">
+          <path class="ln ln--steel" pathLength="1" style="--i:0" d="M 24 340 H 616"/>
+          <path class="ln ln--steel" pathLength="1" style="--i:1" d="M 262 244 V 340 H 278 V 244"/>
+          <path class="ln ln--steel" pathLength="1" style="--i:2" d="M 362 244 V 340 H 378 V 244"/>
+          <path class="ln ln--steel" pathLength="1" style="--i:3" d="M 242 340 H 298 M 342 340 H 398"/>
+          <g class="car">
+            <path class="ln ln--steel" pathLength="1" style="--i:4" d="M 252 236 H 288 V 246 H 252 Z M 352 236 H 388 V 246 H 352 Z"/>
+            <path class="ln glass" pathLength="1" style="--i:5" d="M 92 236 V 190 Q 92 174 108 170 L 166 160 Q 184 118 236 110 H 388 Q 428 112 446 150 L 516 168 Q 548 176 552 204 L 556 236 Z"/>
+            <path class="ln" pathLength="1" style="--i:6" d="M 188 158 L 232 122 H 298 V 158 Z"/>
+            <path class="ln" pathLength="1" style="--i:7" d="M 312 122 H 384 Q 408 126 424 158 H 312 Z"/>
+            <path class="ln" pathLength="1" style="--i:8" d="M 305 160 V 228 M 270 176 H 292 M 322 176 H 344"/>
+            <path class="ln" pathLength="1" style="--i:9" d="M 92 224 H 140 M 506 224 H 556"/>
+            <path class="ln lamp--r" pathLength="1" style="--i:10" d="M 92 196 H 106 V 212 H 92"/>
+            <path class="ln lamp" pathLength="1" style="--i:10" d="M 540 190 H 553 V 208 H 540"/>
+            <path class="ln" pathLength="1" style="--i:11" d="M 140 236 A 50 50 0 0 1 240 236 M 400 236 A 50 50 0 0 1 500 236"/>
+            <path class="ln" pathLength="1" style="--i:12" d="M 150 236 a 40 40 0 1 0 80 0 a 40 40 0 1 0 -80 0 M 168 236 a 22 22 0 1 0 44 0 a 22 22 0 1 0 -44 0 M 183 236 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 M 197 236 L 212 236 M 192.2 242.7 L 196.8 256.9 M 184.3 240.1 L 172.2 248.9 M 184.3 231.9 L 172.2 223.1 M 192.2 229.3 L 196.8 215.1"/>
+            <path class="ln" pathLength="1" style="--i:13" d="M 410 236 a 40 40 0 1 0 80 0 a 40 40 0 1 0 -80 0 M 428 236 a 22 22 0 1 0 44 0 a 22 22 0 1 0 -44 0 M 443 236 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 M 457 236 L 472 236 M 452.2 242.7 L 456.8 256.9 M 444.3 240.1 L 432.2 248.9 M 444.3 231.9 L 432.2 223.1 M 452.2 229.3 L 456.8 215.1"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section section--paper wrap" id="servicios">
+      <h2 class="h2 cond">Lo que se hace en el taller.</h2>
+      <p class="lede">Mantenimiento y reparación de autos, en un taller de la Av. La Molina.</p>
+      <ul class="services">
+        <li class="service"><h3 class="cond">Mantenimiento</h3><p>Revisión y mantenimiento periódico de tu auto, para llegar al siguiente control sin sorpresas.</p></li>
+        <li class="service"><h3 class="cond">Reparación mecánica</h3><p>Diagnóstico y reparación cuando algo falla o suena raro.</p></li>
+        <li class="service service--tbd"><h3 class="cond">Y el resto de sus servicios</h3><p>Aquí van los demás servicios del taller. Nos cuentan cuáles ofrecen y los ponemos con su descripción.</p></li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="opiniones">
+      <div class="rating">
+        <h2 class="h2 cond">4.4 de 5 en Google, con 96 opiniones.</h2>
+        <div class="rating__side">
+          <p>En las opiniones recientes se repiten tres cosas: el buen trato, la confianza y una buena relación entre precio y calidad.</p>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/place/ROMERO+MOTORS/@-12.0662389,-76.9594892,17z" target="_blank" rel="noopener"><i class="ph ph-star" aria-hidden="true"></i> Ver opiniones en Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper wrap" id="visitanos">
+      <div class="visit">
+        <div>
+          <h2 class="h2 cond">Visítanos.</h2>
+          <div class="card">
+            <p class="status"><span class="dot is-shut" id="dot" aria-hidden="true"></span><span id="status-text">Cerrado ahora</span></p>
+            <ul class="hours" id="hours"></ul>
+          </div>
+          <ul class="contact">
+            <li><i class="ph ph-map-pin" aria-hidden="true"></i><span>Av. La Molina 678, Urb. Residencial Monterrico, La Molina</span></li>
+            <li><i class="ph ph-phone" aria-hidden="true"></i><span>Llama al <a href="tel:+51955769349">955 769 349</a></span></li>
+          </ul>
+        </div>
+        <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Romero%20Motors%2C%20Av.%20La%20Molina%20678%2C%20La%20Molina&output=embed" title="Mapa de Romero Motors"></iframe>
+      </div>
+    </section>
+
+    <section class="cta wrap">
+      <h2 class="cond">¿Algo en tu auto te preocupa?</h2>
+      <a class="btn wa-link" href="https://wa.link/nk9vjg" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> Escribir por WhatsApp</a>
+    </section>
+  </main>
+
+  <footer class="footer wrap"><span>© <span id="year"></span> Romero Motors</span><span>Diseño de ejemplo por <a href="https://librolapiz699-collab.github.io" target="_blank" rel="noopener">Lumen Webs</a></span></footer>
+  <a class="wa wa-link" aria-label="Escribir por WhatsApp" href="https://wa.link/nk9vjg" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i></a>
+
+  <script>
+  (function () {
+    "use strict";
+    // Horario según su ficha pública de Google Maps (consultado el 13 de diciembre de 2026): lunes a sábado 8:00–18:00, domingo cerrado.
+    var HOURS = [[8, 18], [8, 18], [8, 18], [8, 18], [8, 18], [8, 18], null];
+    var DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+    var SHORT = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+    function clock(h) {
+      var hh = Math.floor(h), mm = Math.round((h - hh) * 60), s = hh >= 12 ? "p. m." : "a. m.";
+      return (hh % 12 || 12) + ":" + (mm < 10 ? "0" : "") + mm + " " + s;
+    }
+    function limaNow() {
+      var p = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: "America/Lima", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      return { day: SHORT[p.weekday], hour: +p.hour + +p.minute / 60 };
+    }
+    function status() {
+      var now = limaNow(), t = HOURS[now.day];
+      if (t && now.hour >= t[0] && now.hour < t[1]) return { open: true, big: "Abierto ahora", small: "hasta las " + clock(t[1]), line: "Abierto ahora, hasta las " + clock(t[1]) };
+      if (t && now.hour < t[0]) return { open: false, big: "Cerrado ahora", small: "abre hoy a las " + clock(t[0]), line: "Cerrado ahora. Abre hoy a las " + clock(t[0]) };
+      for (var i = 1; i <= 7; i++) {
+        var n = (now.day + i) % 7;
+        if (HOURS[n]) { var when = i === 1 ? "mañana" : "el " + DAYS[n].toLowerCase(); return { open: false, big: "Cerrado ahora", small: "abre " + when + " a las " + clock(HOURS[n][0]), line: "Cerrado ahora. Abre " + when + " a las " + clock(HOURS[n][0]) }; }
+      }
+      return { open: false, big: "Cerrado ahora", small: "", line: "Cerrado ahora" };
+    }
+    var st = status(), today = limaNow().day, cls = st.open ? "is-open" : "is-shut";
+    var stamp = document.getElementById("stamp");
+    stamp.className = "stamp " + cls;
+    stamp.innerHTML = "<b>" + st.big + "</b><span>" + st.small + "</span>";
+    document.getElementById("dot").className = "dot " + cls;
+    document.getElementById("status-text").textContent = st.line;
+    var ul = document.getElementById("hours"), html = "";
+    HOURS.forEach(function (h, i) { html += '<li class="' + (i === today ? "is-today" : "") + '"><span>' + DAYS[i] + "</span><span>" + (h ? clock(h[0]) + " – " + clock(h[1]) : "Cerrado") + "</span></li>"; });
+    ul.innerHTML = html;
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("lumen").href = "https://wa.me/51973185236?text=" + encodeURIComponent("Hola, vi la demo de Romero Motors y quiero conversar.");
+  })();
+  </script>
+</body>
+</html>
